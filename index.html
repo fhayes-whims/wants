@@ -105,7 +105,7 @@ function viewBills(){
 var h="";
 var un=S.pl.reduce(function(t,x){return t+x.amt},0);
 var tot=SUBS.reduce(function(t,s){return t+s[1]},0);
-h+='<h2>Subscriptions · Maya Black · due every 21st · '+peso(tot)+' a month</h2><ul>'+SUBS.map(function(s,n){var k="b"+n;
+h+='<h2>Maya Black · due every 21st · '+peso(tot)+' a month</h2><ul>'+SUBS.map(function(s,n){var k="b"+n;
 if(editSub===n)return'<li class="sb"><input data-s="'+n+'" data-f="0" value="'+e(s[0])+'" maxlength="40" aria-label="Name"><input data-s="'+n+'" data-f="1" type="number" min="0" step="any" inputmode="decimal" value="'+s[1]+'" aria-label="Price"><input data-s="'+n+'" data-f="2" type="number" min="1" max="28" inputmode="numeric" value="'+s[2]+'" aria-label="Day"><button class="del" data-a="es" data-i="-1">Done</button></li>';
 return'<li><div><div class="nm">'+e(s[0])+'</div><div class="meta">Every '+ord(s[2])+'</div></div><div class="r">'+peso(s[1])+'<div style="display:flex;gap:12px;justify-content:flex-end"><button class="del" data-a="es" data-i="'+n+'">Edit</button><button class="del'+(ask==k?" ask":"")+'" data-a="dsb" data-i="'+n+'">'+(ask==k?"Tap to confirm":"Delete")+'</button></div></div></li>'}).join("")+'</ul>';
 var mb=td.slice(0,7)<START?START:td.slice(0,7),mc=entries(mb).filter(function(x){return x.acc=="MariBank CC"});
